@@ -1,0 +1,298 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{--gold:#ffb600;--orange:#ff5500;--bg:#0a0a0a;--bg2:#111111;--bg3:#1a1a1a;--border:#2a2a2a;--text:#ffffff;--text2:#aaaaaa;--text3:#555555;}
+  .site{background:var(--bg);min-height:100vh;width:100%;font-family:'Inter',sans-serif;color:var(--text);}
+  .grad-text{background:linear-gradient(90deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:0.5px solid var(--border);background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:100;}
+  .nav-logo{font-size:22px;font-weight:900;line-height:1;}
+  .nav-badge{font-size:11px;padding:4px 12px;border-radius:20px;color:var(--orange);border:1px solid rgba(255,85,0,0.3);background:rgba(255,85,0,0.06);letter-spacing:0.04em;}
+  .hero{padding:80px 40px 60px;text-align:center;}
+  .eyebrow-pill{display:inline-block;font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(255,182,0,0.3);background:rgba(255,182,0,0.06);padding:6px 18px;border-radius:20px;margin-bottom:24px;}
+  .hero h1{font-size:clamp(26px,4.5vw,48px);font-weight:900;line-height:1.1;margin-bottom:18px;letter-spacing:-0.02em;}
+  .hero p{font-size:15px;color:var(--text2);max-width:540px;margin:0 auto 36px;line-height:1.75;}
+  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .btn-p{padding:13px 26px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;}
+  .btn-o{padding:12px 26px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:transparent;color:var(--text);border:1px solid var(--border);}
+  .divider-bar{width:50px;height:3px;background:linear-gradient(90deg,var(--gold),var(--orange));border-radius:2px;margin:48px auto 0;}
+  .about{padding:60px 40px;max-width:760px;margin:0 auto;}
+  .about .role{font-size:11px;color:var(--gold);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px;}
+  .about h2{font-size:20px;font-weight:700;margin-bottom:10px;}
+  .about p{font-size:13.5px;color:var(--text2);line-height:1.75;}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;}
+  .tag{font-size:11px;padding:4px 11px;border-radius:20px;background:var(--bg3);color:var(--text2);border:0.5px solid var(--border);}
+  .sl{text-align:center;padding:56px 40px 14px;}
+  .sl .ey{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--orange);margin-bottom:8px;}
+  .sl h2{font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:-0.01em;}
+  .sl p{font-size:14px;color:var(--text2);margin-top:8px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.65;}
+  .process{padding:16px 40px 56px;max-width:920px;margin:0 auto;}
+  .steps{display:flex;flex-wrap:wrap;justify-content:center;gap:0;}
+  .step{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 14px;flex:1;min-width:100px;position:relative;}
+  .step:not(:last-child)::after{content:'';position:absolute;top:26px;right:-6px;width:12px;height:1px;background:linear-gradient(90deg,var(--gold),var(--orange));opacity:0.4;}
+  .step-n{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-bottom:8px;background:rgba(255,182,0,0.08);border:1px solid rgba(255,182,0,0.2);color:var(--gold);}
+  .step h4{font-size:11.5px;font-weight:600;color:var(--text);margin-bottom:3px;}
+  .step p{font-size:10.5px;color:var(--text3);line-height:1.4;}
+  .del{padding:0 40px 56px;max-width:920px;margin:0 auto;}
+  .del-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;}
+  .dc{background:var(--bg2);border:0.5px solid var(--border);border-radius:12px;padding:18px;}
+  .dc-icon{width:34px;height:34px;border-radius:8px;background:rgba(255,182,0,0.08);display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:15px;color:var(--gold);}
+  .dc h4{font-size:12.5px;font-weight:600;margin-bottom:5px;}
+  .dc p{font-size:11.5px;color:var(--text3);line-height:1.55;}
+  .plans{padding:0 40px 56px;max-width:960px;margin:0 auto;}
+  .plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+  .pc{background:var(--bg2);border:0.5px solid var(--border);border-radius:16px;padding:26px 22px;display:flex;flex-direction:column;position:relative;}
+  .pc.feat{border:1.5px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(135deg,var(--gold),var(--orange)) border-box;}
+  .badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;font-size:9px;font-weight:700;padding:3px 12px;border-radius:20px;white-space:nowrap;letter-spacing:0.06em;text-transform:uppercase;}
+  .pc .pname{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+  .pc .price{font-size:38px;font-weight:900;letter-spacing:-0.03em;line-height:1;margin-bottom:3px;}
+  .pc .price span{font-size:14px;font-weight:500;color:var(--text2);vertical-align:middle;}
+  .pc .psub{font-size:11px;color:var(--text3);margin-bottom:18px;}
+  .pdiv{height:0.5px;background:var(--border);margin-bottom:16px;}
+  .pitems{flex:1;display:flex;flex-direction:column;gap:9px;}
+  .pi{display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text2);line-height:1.5;}
+  .pi .ck{color:var(--gold);font-size:13px;flex-shrink:0;margin-top:1px;}
+  .pi .cx{color:var(--text3);font-size:13px;flex-shrink:0;margin-top:1px;}
+  .psl{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);margin:14px 0 6px;padding-bottom:5px;border-bottom:0.5px solid var(--border);}
+  .pay{padding:0 40px 56px;max-width:680px;margin:0 auto;}
+  .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .payc{background:var(--bg2);border:0.5px solid var(--border);border-radius:12px;padding:18px;}
+  .payc h4{font-size:11px;color:var(--text3);font-weight:500;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;}
+  .payc .pval{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;}
+  .payc p{font-size:11.5px;color:var(--text3);line-height:1.5;}
+  .disc-badge{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(255,182,0,0.1);color:var(--gold);border:1px solid rgba(255,182,0,0.25);}
+  .pay-note{margin-top:14px;padding:13px 16px;background:rgba(255,182,0,0.04);border:0.5px solid rgba(255,182,0,0.18);border-radius:10px;font-size:12px;color:var(--text2);line-height:1.6;text-align:center;}
+  .tl{padding:0 40px 56px;max-width:680px;margin:0 auto;}
+  .tl-items{display:flex;flex-direction:column;}
+  .tli{display:flex;gap:18px;padding:15px 0;border-bottom:0.5px solid var(--border);}
+  .tli:last-child{border-bottom:none;}
+  .tl-week{font-size:10.5px;font-weight:600;color:var(--orange);text-transform:uppercase;letter-spacing:0.06em;min-width:72px;padding-top:2px;}
+  .tl-name{font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:3px;}
+  .tl-desc{font-size:11.5px;color:var(--text3);line-height:1.5;}
+  .terms{padding:0 40px 56px;max-width:680px;margin:0 auto;}
+  .terms-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .term{background:var(--bg2);border:0.5px solid var(--border);border-radius:10px;padding:15px;}
+  .term h4{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px;}
+  .term p{font-size:11.5px;color:var(--text3);line-height:1.5;}
+  footer{border-top:0.5px solid var(--border);padding:28px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  .fl{font-size:12.5px;color:var(--text3);}
+  .fl strong{color:var(--text);}
+  .fc{display:flex;gap:18px;}
+  .fc a{font-size:11.5px;color:var(--text3);text-decoration:none;}
+  .fc a:hover{color:var(--gold);}
+</style>
+
+<div class="site">
+  <nav>
+    <div class="nav-logo grad-text">!M</div>
+    <div class="nav-badge">Brand Designer</div>
+  </nav>
+
+  <div class="hero">
+    <div class="eyebrow-pill">Investment Proposal · REAch2 Academy Trust</div>
+    <h1>An identity built<br><span class="grad-text">for REAch2 + You.</span></h1>
+    <p>Tailored plans designed around your needs — from essential to complete, with strategy, consistency and delivery that goes beyond the expected.</p>
+    <div class="cta-row">
+      <div class="btn-p" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">View Investment Plans</div>
+      <div class="btn-o" onclick="document.getElementById('process').scrollIntoView({behavior:'smooth'})">See My Process</div>
+    </div>
+    <div class="divider-bar"></div>
+  </div>
+
+  <div class="about">
+    <div class="role">Brand Designer and Creative Direction</div>
+    <h2>Maicon Oliveira</h2>
+    <p>Since 2021, I have been developing branding projects that connect strategy and aesthetics to transform brands into memorable visual experiences. I believe a strong identity is born from clarity and authenticity, two pillars that guide every project from concept to execution.</p>
+    <div class="tags">
+      <span class="tag">Visual Identity</span>
+      <span class="tag">Brand Strategy</span>
+      <span class="tag">Naming</span>
+      <span class="tag">Motion Design</span>
+      <span class="tag">3D and Illustration</span>
+      <span class="tag">Alla Comunicação 2023</span>
+      <span class="tag">Magnus Company 2024</span>
+      <span class="tag">Inove Brokers 2024/25</span>
+    </div>
+  </div>
+
+  <div class="sl">
+    <div class="ey">Creative Process</div>
+    <h2>How I <span class="grad-text">build brands</span></h2>
+    <p>Every project follows a structured methodology. Strategy before aesthetics, always.</p>
+  </div>
+
+  <div class="process" id="process">
+    <div class="steps">
+      <div class="step"><div class="step-n">01</div><h4>Immersion</h4><p>Briefing study and research</p></div>
+      <div class="step"><div class="step-n">02</div><h4>Strategy</h4><p>Brand DNA and positioning</p></div>
+      <div class="step"><div class="step-n">03</div><h4>Direction</h4><p>Moodboard and visual style</p></div>
+      <div class="step"><div class="step-n">04</div><h4>Creation</h4><p>Logo and identity system</p></div>
+      <div class="step"><div class="step-n">05</div><h4>Presentation</h4><p>Delivery and review by email</p></div>
+      <div class="step"><div class="step-n">06</div><h4>Delivery</h4><p>All files and formats</p></div>
+    </div>
+  </div>
+
+  <div class="sl">
+    <div class="ey">Deliverables</div>
+    <h2>What you <span class="grad-text">receive</span></h2>
+    <p>Everything your brand needs to exist consistently across every touchpoint.</p>
+  </div>
+
+  <div class="del">
+    <div class="del-grid">
+      <div class="dc"><div class="dc-icon"><i class="ti ti-layout-2" aria-hidden="true"></i></div><h4>REAch2 + You Logo</h4><p>Primary logo, all variations and monochrome versions in RGB and CMYK.</p></div>
+      <div class="dc"><div class="dc-icon"><i class="ti ti-components" aria-hidden="true"></i></div><h4>Flexible Brand System</h4><p>Scalable framework for Benefits, Pathways, Listening and Recognition.</p></div>
+      <div class="dc"><div class="dc-icon"><i class="ti ti-shape" aria-hidden="true"></i></div><h4>4 Thematic Icons</h4><p>Belonging, Growth, Support and Pride. Custom illustrated icons.</p></div>
+      <div class="dc"><div class="dc-icon"><i class="ti ti-file-type-pdf" aria-hidden="true"></i></div><h4>Brand Book</h4><p>Complete brand usage guide. Colors, typography and correct applications.</p></div>
+      <div class="dc"><div class="dc-icon"><i class="ti ti-device-desktop" aria-hidden="true"></i></div><h4>Mockups and Applications</h4><p>Applied to presentations, posters, banners and digital platforms.</p></div>
+      <div class="dc"><div class="dc-icon"><i class="ti ti-package" aria-hidden="true"></i></div><h4>Brand Pack</h4><p>All files: .ai .eps .pdf .png .svg .jpg. Ready for digital and print.</p></div>
+    </div>
+  </div>
+
+  <div class="sl" id="plans">
+    <div class="ey">Investment</div>
+    <h2>Plans tailored<br><span class="grad-text">to your needs</span></h2>
+    <p>Three structured options to fit different scopes. Choose what best suits your project.</p>
+  </div>
+
+  <div class="plans">
+    <div class="plans-grid">
+      <div class="pc">
+        <div class="pname">Essential</div>
+        <div class="price grad-text">$1,000 <span>USD</span></div>
+        <div class="psub">50% to start · 50% on delivery</div>
+        <div class="pdiv"></div>
+        <div class="pitems">
+          <div class="psl">Visual Identity</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>REAch2 + You logo and all variations</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Monochrome versions in RGB and CMYK</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Color palette and technical specifications</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Supporting typography</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Graphic support elements</div>
+          <div class="psl">Brand System</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Flexible framework for Benefits, Pathways, Listening and Recognition</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>4 thematic icons: Belonging, Growth, Support and Pride</div>
+          <div class="psl">Documentation and Files</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Complete Brand Book</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Brand Pack with all file formats</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Mockups and visual applications</div>
+        </div>
+      </div>
+
+      <div class="pc feat">
+        <div class="badge">RECOMMENDED</div>
+        <div class="pname">Standard</div>
+        <div class="price grad-text">$2,000 <span>USD</span></div>
+        <div class="psub">50% to start · 50% on delivery</div>
+        <div class="pdiv"></div>
+        <div class="pitems">
+          <div class="psl">Everything in Essential, plus:</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Full brand strategy documentation</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Competitor and target audience analysis</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Brand touchpoint map</div>
+          <div class="psl">Stationery</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Business card</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Letterhead</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Email signature</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Institutional badge</div>
+          <div class="psl">Extra Applications</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Additional application mockups</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Social media post template</div>
+          <div class="pi"><span class="cx"><i class="ti ti-x"></i></span><span style="color:var(--text3)">Animated logo (motion)</span></div>
+          <div class="pi"><span class="cx"><i class="ti ti-x"></i></span><span style="color:var(--text3)">Presentation deck template</span></div>
+        </div>
+      </div>
+
+      <div class="pc">
+        <div class="pname">Full</div>
+        <div class="price grad-text">$2,500 <span>USD</span></div>
+        <div class="psub">50% to start · 50% on delivery</div>
+        <div class="pdiv"></div>
+        <div class="pitems">
+          <div class="psl">Everything in Standard, plus:</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Animated logo (motion logo)</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Institutional presentation deck template</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Internal communication template</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Social media cover</div>
+          <div class="psl">Extra Materials</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Institutional sticker and tote bag</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Uniform and apparel application</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Institutional A4 folder</div>
+          <div class="psl">Exclusive Benefit</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Priority scheduling for project execution</div>
+          <div class="pi"><span class="ck"><i class="ti ti-check"></i></span>Complete mockups across all touchpoints</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">
+    <div class="ey">Payment</div>
+    <h2>Payment <span class="grad-text">conditions</span></h2>
+  </div>
+
+  <div class="pay">
+    <div class="pay-grid">
+      <div class="payc">
+        <h4>50 / 50</h4>
+        <div class="pval">Split payment</div>
+        <p>50% to start the project. 50% after approval and final delivery.</p>
+      </div>
+      <div class="payc">
+        <h4>100% Upfront</h4>
+        <div class="pval">Full payment</div>
+        <p>Full payment in advance.</p>
+        <div class="disc-badge">5% discount</div>
+      </div>
+    </div>
+    <div class="pay-note">⚡ The project starts only after the first payment is confirmed. All projects are formalised via contract before any creative work begins.</div>
+  </div>
+
+  <div class="sl">
+    <div class="ey">Timeline</div>
+    <h2>Project <span class="grad-text">stages</span></h2>
+    <p>25 to 30 business days. Presented in 3 stages with approval at each step.</p>
+  </div>
+
+  <div class="tl">
+    <div class="tl-items">
+      <div class="tli">
+        <div class="tl-week">Stage 1</div>
+        <div><div class="tl-name">Strategy and Visual Concept</div><div class="tl-desc">Brand DNA, moodboard and visual direction. Presented for approval before moving forward.</div></div>
+      </div>
+      <div class="tli">
+        <div class="tl-week">Stage 2</div>
+        <div><div class="tl-name">Logo Development</div><div class="tl-desc">Logo system, sub-brand framework and 4 thematic icons. Presented for approval before moving forward.</div></div>
+      </div>
+      <div class="tli">
+        <div class="tl-week">Stage 3</div>
+        <div><div class="tl-name">Applications and Final Delivery</div><div class="tl-desc">All mockups, Brand Book, file package and additional materials. Final approval and complete handover.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">
+    <div class="ey">Terms</div>
+    <h2>Important <span class="grad-text">information</span></h2>
+  </div>
+
+  <div class="terms">
+    <div class="terms-grid">
+      <div class="term"><h4>Contract</h4><p>A formal contract is signed before the project begins. Everything documented and protected.</p></div>
+      <div class="term"><h4>Revisions</h4><p>Up to 5 low-impact revisions at no extra cost, provided they are aligned with the approved briefing.</p></div>
+      <div class="term"><h4>Timeline</h4><p>The schedule may be adjusted if the client delays providing requested information.</p></div>
+      <div class="term"><h4>Cancellation</h4><p>If cancelled during execution, a fee corresponding to the work already completed will be applied.</p></div>
+      <div class="term"><h4>Communication</h4><p>All project updates and presentations will be delivered exclusively via email.</p></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="fl"><strong>Maicon Oliveira</strong> · Brand Designer and Creative Direction<br><span style="font-size:11px;">maiconbrandingdesign@gmail.com</span></div>
+    <div class="fc">
+      <a href="https://maiconbranddesigner.framer.website/" target="_blank">Portfolio</a>
+      <a href="https://www.behance.net/MaiconBrand7" target="_blank">Behance</a>
+      <a href="https://www.instagram.com/omaicon.co/" target="_blank">Instagram</a>
+      <span style="font-size:11px;color:var(--text3);">© 2026 · All rights reserved</span>
+    </div>
+  </footer>
+</div>
